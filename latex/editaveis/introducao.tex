@@ -7,11 +7,9 @@ Este capítulo apresenta os fundamentos contextuais, normativos e metodológicos
 \label{sec:intro_contexto}
 
 
-A transformação digital do Estado brasileiro \textcolor{red}{consolidou as plataformas computacionais como o canal primário de mediação entre o poder público e a sociedade civil.}  \todo[color=yellow, size=\tiny]{Essa afirmação  é meio forte. A lei por si só não consolida nada. Talvez seja melhor dizer que a lei impulsionou a consolidação das plataformas computacionais como o canal primário de mediação entre o poder público e a sociedade civil.}
- Impulsionada pelas diretrizes de eficiência e governo digital da Lei nº 14.129/2021 \cite{lei14129_2021}, a oferta centralizada de serviços digitais na Administração Pública Federal ampliou o alcance das políticas públicas e a transparência institucional. Entretanto, auditoria operacional do Tribunal de Contas da União sobre fraudes e incidentes cibernéticos demonstrou que a digitalização massiva e a concentração de dados pessoais sob custódia estatal expandiram proporcionalmente a superfície de ataque das instituições públicas \cite{tcu_golpes2025}, exigindo controles rigorosos de proteção de dados nos termos da Lei Geral de Proteção de Dados Pessoais, Lei nº 13.709/2018 \cite{lgpd2018}.
+No processo de transformação digital do Estado brasileiro, a Lei nº 14.129/2021, ao instituir diretrizes de eficiência e governo digital \cite{lei14129_2021}, impulsionou a consolidação das plataformas computacionais como o canal primário de mediação entre o poder público e a sociedade civil, favorecendo a oferta centralizada de serviços digitais, o alcance das políticas públicas e a transparência institucional na Administração Pública Federal. Entretanto, auditoria operacional do Tribunal de Contas da União sobre fraudes e incidentes cibernéticos demonstrou que a digitalização massiva e a concentração de dados pessoais sob custódia estatal expandiram proporcionalmente a superfície de ataque das instituições públicas \cite{tcu_golpes2025}, exigindo controles rigorosos de proteção de dados nos termos da Lei Geral de Proteção de Dados Pessoais, Lei nº 13.709/2018 \cite{lgpd2018}.
 
-No área da Engenharia de Software, a proteção de informações e a rastreabilidade de operações consolidaram-se como atributos essenciais de qualidade de produto e de processo. A norma ISO/IEC 25010:2023 posiciona a segurança como característica primária de qualidade do produto, com destaque para o não repúdio e a responsabilização como bases para a auditabilidade de eventos \cite{iso25010_2023}, enquanto a \cite{iso27001_2022} estabelece os requisitos de gestão da segurança da informação. Paralelamente, a sustentação de plataformas governamentais passou a apoiar-se em arquiteturas nativas em nuvem baseadas em contêineres orquestrados por Kubernetes e em ciclos contínuos de DevSecOps, impondo a automação da verificação de segurança e da observabilidade em tempo de execução \cite{fitzgerald2017,rajapakse2022}.
-\todo[inline, color=pink]{Essa ultima frase tem um problema parecido. Essa referencia (fitzgerald2017) não diz o que a frase afirma. Nessa segunda (rajapakse2022) os autores dizem isso?}
+Na área da Engenharia de Software, a proteção de informações e a rastreabilidade de operações consolidaram-se como atributos essenciais de qualidade de produto e de processo. A norma ISO/IEC 25010:2023 posiciona a segurança como característica primária de qualidade do produto, com destaque para o não repúdio e a responsabilização como bases para a auditabilidade de eventos \cite{iso25010_2023}, enquanto a norma ISO/IEC 27001:2022 \cite{iso27001_2022} estabelece os requisitos de gestão da segurança da informação. Paralelamente, a consolidação de práticas de engenharia de software contínua e DevOps \cite{fitzgerald2017} impulsionou a adoção do paradigma DevSecOps, o qual exige a automação de verificações de segurança e a extensão do monitoramento contínuo para o ambiente em tempo de execução \cite{rajapakse2022}. Em sistemas estruturados sob arquiteturas nativas em nuvem baseadas em contêineres \cite{cncf2024} e orquestração por Kubernetes \cite{kubernetes2025}, essa extensão demanda mecanismos sistemáticos de auditoria e observabilidade capazes de registrar eventos em operação.
 
 Para disciplinar a governança cibernética nos órgãos integrantes do Sistema de Administração dos Recursos de Tecnologia da Informação (SISP), a Secretaria de Governo Digital instituiu o Programa de Privacidade e Segurança da Informação pela Portaria SGD/MGI nº 852/2023 \cite{portaria852_2023}, atualizado para a versão PPSI 2.0 pela Portaria SGD/MGI nº 9.511/2025 \cite{portaria9511_2025}. O Guia do arcabouçoz do PPSI 2.0 alinha seus controles técnicos ao catálogo internacional \textit{CIS Controls} na versão 8.1 \cite{ppsi2026,cis2024}, destacando o Controle 8, cujo propósito consiste em coletar, alertar, analisar e reter registros de auditoria capazes de detectar ataques cibernéticos e subsidiar a recuperação operacional. Para o ciclo de 2026, a Instrução Normativa SGD/MGI nº 4/2026 regulamentou a priorização das salvaguardas e formalizou os indicadores oficiais de maturidade para a avaliação de conformidade \cite{in4_2026}.
 
@@ -22,9 +20,9 @@ As diretrizes de governança do PPSI 2.0 articulam-se aos requisitos forenses da
 
 Apesar da obrigatoriedade do arcabouço normativo federal, auditorias de controle externo evidenciam uma defasagem sistêmica na implementação de controles técnicos de segurança cibernética no Poder Executivo Federal. No Acórdão nº 2.387/2024 do Plenário do Tribunal de Contas da União \cite{tcu2387_2024}, que auditou 253 organizações integrantes do SISP, constatou-se baixa maturidade operacional e expediu-se ciência formal a 101 entidades federais que sequer haviam apresentado diagnósticos e planos de ação do PPSI.
 
-Esse déficit torna-se particularmente sensível em infraestruturas de homologação e produção baseadas em contêineres, nas quais a natureza efêmera de \textcolor{red}{\textit{pods}} \todo[color=yellow, size=\tiny]{O que são pods?} e contêineres dificulta a preservação forense quando os registros são mantidos apenas localmente, pois a destruição do contêiner apaga as evidências antes de sua coleta e centralização \cite{jin2025,zhang2025}. Nesses ambientes, a ausência de monitoramento centralizado em tempo de execução oculta incidentes na cadeia de suprimentos de software, compromete a custódia probatória exigida pelos órgãos de controle externo \cite{tcu2387_2024,lgpd2018}. Soma-se à isso, a lacuna constatada na Revisão Estruturada da Literatura apresentada no Capítulo~\ref{cap:revisao_sistematica}, segundo a qual a maioria dos estudos da área não avalia o grau de conformidade inicial antes de intervir na infraestrutura.
+Esse déficit torna-se particularmente sensível em infraestruturas de homologação e produção baseadas em contêineres, nas quais a natureza efêmera dos contêineres e dos \textit{pods}, unidades mínimas de execução que encapsulam um ou mais contêineres no Kubernetes \cite{kubernetes2025}, dificulta a preservação forense quando os registros são mantidos apenas localmente, pois a destruição do contêiner apaga as evidências antes de sua coleta e centralização \cite{jin2025,zhang2025}. Nesses ambientes, a ausência de monitoramento centralizado em tempo de execução oculta incidentes na cadeia de suprimentos de software e compromete a custódia probatória exigida pelos órgãos de controle externo \cite{tcu2387_2024,lgpd2018}. Soma-se a isso a lacuna constatada na Revisão Estruturada da Literatura apresentada no Capítulo~\ref{cap:revisao_sistematica}, segundo a qual a maioria dos estudos da área não avalia o grau de conformidade inicial antes de intervir na infraestrutura.
 
-Diante desse cenário técnico e regulatório, o problema de pesquisa que motiva esta investigação é formalmente enunciado nos seguintes termos: \textbf{a infraestrutura de homologação e produção de plataformas digitais governamentais federais carece de monitoramento de segurança centralizado em tempo de execução, contrariando as exigências do Controle 8 do PPSI 2.0 e da NC 21 do GSI-PR, conforme evidenciado no Acórdão nº 2.387/2024/TCU.} Essa lacuna expõe um vetor crítico na cadeia de suprimentos de software governamental que permanece sem uma avaliação do seu grau de conformidade em tempo de execução.
+Diante desse cenário técnico e regulatório, o problema de pesquisa que motiva esta investigação é formalmente enunciado nos seguintes termos: a infraestrutura de homologação e produção de plataformas digitais governamentais federais carece de monitoramento de segurança centralizado em tempo de execução, contrariando as exigências do Controle 8 do PPSI 2.0 e da NC 21 do GSI-PR, conforme evidenciado no Acórdão nº 2.387/2024/TCU. Essa lacuna expõe um vetor crítico na cadeia de suprimentos de software governamental que permanece sem uma avaliação do seu grau de conformidade em tempo de execução.
 
 \section{Questão de Pesquisa}
 \label{sec:intro_questao_pesquisa}
@@ -102,48 +100,37 @@ Para alcançar o objetivo geral proposto, foram definidos os seguintes objetivos
 
 O delineamento metodológico desta investigação fundamenta-se na taxonomia de pesquisa em Engenharia de Software Experimental \cite{wohlin2024} e nas diretrizes específicas para condução de Estudos de Caso nessa área \cite{runeson2009,yin2015}, organizando-se nas fases estratégica, tática e operacional, conforme representado na Figura~\ref{fig:intro_metodologia_fluxo}.
 
-Na \textbf{fase estratégica}, que parte da questão de pesquisa formulada, a investigação classifica-se quanto ao resultado como uma \textbf{Pesquisa Aplicada}, voltada a solucionar um problema concreto de aferição de conformidade normativa e visibilidade de segurança cibernética em infraestruturas governamentais reais. Quanto à lógica de investigação, adota-se uma abordagem \textbf{Indutiva}, partindo  de premissas normativas formais do PPSI 2.0, do Controle 8 do CIS e da NC nº 21/GSI-PR, estruturadas pelo modelo GQM, em combinação com a análise das evidências empíricas levantadas na literatura e no ambiente operacional. Quanto ao propósito, o estudo apresenta natureza \textbf{ Avaliativa}, visto que explora o estado da arte em telemetria de segurança em tempo de execução, descreve a arquitetura e as lacunas de auditoria da infraestrutura sob estudo e avalia objetivamente seu grau de aderência regulatória \cite{wohlin2024,runeson2009}. Quanto ao paradigma, a pesquisa alinha-se à perspectiva \textbf{Positivista}, \textcolor{red}{É intrepretativista/costrutivista} \todo[color=yellow, size=\tiny]{É o oposto do positivismo. Reescrever.} apoiando-se em proposições estruturadas, critérios de evidência previamente definidos e medições independentes de subjetividade do observador \cite{runeson2009}. 
+Na fase estratégica, a partir da questão de pesquisa formulada, a investigação classifica-se quanto ao resultado como uma Pesquisa Aplicada, pois visa resolver um problema prático de diagnóstico e conformidade de monitoramento de segurança em uma infraestrutura computacional real, distinguindo-se da pesquisa básica voltada à formulação de teorias gerais \cite{wohlin2024}. Quanto à lógica de investigação, adota-se uma abordagem Indutiva, partindo da observação empírica de evidências particulares na literatura e no ambiente estudado para identificar padrões de conformidade e lacunas operacionais em seu contexto \cite{wohlin2024}. Quanto ao propósito, o estudo apresenta natureza Avaliativa, visto que busca aferir o grau de aderência da infraestrutura de monitoramento às salvaguardas do Controle 8 do PPSI 2.0 e aos requisitos da NC nº 21/GSI-PR entre a linha de base e o cenário posterior à intervenção \cite{wohlin2024,runeson2009}. Quanto ao paradigma epistemológico, a pesquisa alinha-se à perspectiva Interpretativista (ou Construtivista), assumindo que a eficácia e a conformidade dos mecanismos de auditoria são indissociáveis do contexto técnico e organizacional em que operam, dependendo da interpretação qualitativa e contextualizada dos artefatos, processos e registros pelo pesquisador \cite{runeson2009}.
 
-Na \textbf{fase tática}, o processo de pesquisa adota uma \textbf{Abordagem Mista}, articulando dados qualitativos provenientes do exame de artefatos arquiteturais, manifestos de configuração e requisitos forenses com dados quantitativos expressos pelos indicadores NIM e NAC \cite{runeson2009}. Como metodologia central, emprega-se um \textbf{Estudo de Caso Único Incorporado} \cite{runeson2009,yin2015}. O caso holístico corresponde à infraestrutura de orquestração de contêineres Kubernetes mantida pelo laboratório de pesquisa e inovação em software da Universidade de Brasília, LabLivre/LAPP1S. Como a Universidade de Brasília integra a Administração Pública Federal e o laboratório opera ambientes próprios de homologação e produção, além de hospedar plataformas digitais governamentais como por exemplo, o \textcolor{red}{GovHub} \todo[color=yellow, size=\tiny]{Inserir nota de rodapé com a url de acesso}  e o   \textcolor{red}{Brasil Participativo,} \todo[color=yellow, size=\tiny]{Inserir nota de rodapé com a url de acesso} essa infraestrutura submete-se diretamente às exigências do PPSI 2.0 e da NC nº 21/GSI-PR. O recorte incorporado desdobra o caso em múltiplas subunidades de análise, formadas pelos artefatos declarativos de configuração, pelos registros em tempo de execução e pelos eventos e relatórios consolidados no SIEM, avaliados contra as doze salvaguardas previstas no Controle 8 do PPSI 2.0 e os requisitos da NC nº 21/GSI-PR conforme detalhado no Capítulo~\ref{cap:estudo_de_caso}.
+Na fase tática, o processo de pesquisa adota uma Abordagem Mista, articulando dados qualitativos provenientes do exame de artefatos arquiteturais, manifestos de configuração e requisitos forenses com dados quantitativos expressos pelos indicadores NIM e NAC \cite{runeson2009}. Como metodologia central, emprega-se um Estudo de Caso Único Incorporado \cite{runeson2009,yin2015}. A escolha por um caso único, em vez de múltiplos casos, justifica-se pela necessidade de acesso administrativo aprofundado às camadas internas de orquestração, aos nós hospedeiros e à plataforma de SIEM em duas janelas temporais, profundidade operacional inviável de replicar simultaneamente em múltiplos órgãos federais no escopo deste trabalho, aliada à representatividade arquitetural do ambiente frente a infraestruturas governamentais em nuvem \cite{yin2015,runeson2009}.
 
-\todo[inline, color=pink]{Alguns itens da metodologia eu corrigi direto no texto, mas outros eu deixei para você corrigir. Holístico e incorporado são alternativas excludentes e o seu estudo é incorporado.}
+O caso único investigado corresponde à infraestrutura de orquestração de contêineres Kubernetes mantida pelo laboratório de pesquisa e inovação em software da Universidade de Brasília, LabLivre/LAPPIS. No escopo deste estudo, o ambiente analisado opera apenas em nível de homologação, sem cargas em produção, abrigando atividades de pesquisa e desenvolvimento do laboratório, bem como instâncias em validação de plataformas digitais públicas, como o GovHub\footnote{Disponível em: \url{https://gov-hub.io/}.} e o Brasil Participativo\footnote{Disponível em: \url{https://brasilparticipativo.presidencia.gov.br/}.}. Como a Universidade de Brasília integra a Administração Pública Federal, a infraestrutura computacional do laboratório encontra-se formalmente sujeita às diretrizes do PPSI 2.0 e da NC nº 21/GSI-PR, independentemente dos sistemas específicos nela hospedados. Embora o ambiente opere apenas em homologação, a avaliação normativa justifica-se pela necessidade de verificar e estruturar os controles de registro e auditoria desde essa etapa, assegurando prontidão técnica antes da promoção de aplicações para produção. Contudo, assume-se explicitamente como limitação do estudo que os registros coletados nesse ambiente não representam o volume, a criticidade operacional nem o perfil de tráfego e incidentes de uma carga real de produção.
 
-\todo[inline, color=pink]{1)O que você chama de subunidades são fontes de dados, não unidades de análise. Defina como unidades de análise os componentes da infraestrutura de monitoramento: plano de controle, nós hospedeiros, cargas de trabalho, serviços de rede do cluster (se avaliados) e SIEM. 
-2)Os artefatos (configurações, registros brutos, eventos do SIEM) são fontes de evidência coletadas em cada unidade. 
-3) As doze salvaguardas são os critérios de avaliação. As salvaguardas de processo são avaliadas no nível do caso. 
-4)Corrija a descrição do ambiente (existe apenas homologação), refaça a justificativa de aplicabilidade das normas para esse ambiente e declare como limitação que os registros de homologação não representam carga de produção.}
+Em consonância com o delineamento incorporado, definem-se como unidades de análise os componentes da infraestrutura de monitoramento: plano de controle do Kubernetes, nós hospedeiros, cargas de trabalho, serviços de rede do \textit{cluster} e plataforma de SIEM. Em cada unidade, manifestos declarativos de configuração, registros brutos em tempo de execução e eventos ou relatórios consolidados no SIEM constituem as fontes de evidência coletadas. As doze salvaguardas do Controle 8 do PPSI 2.0 \cite{ppsi2026}, operacionalizadas pela IN SGD/MGI nº 4/2026 \cite{in4_2026}, e os requisitos da NC nº 21/GSI-PR \cite{nc21_2014} atuam como os critérios de avaliação aplicados ao ambiente, cabendo avaliar as salvaguardas de natureza processual no nível do caso, conforme detalhado no Capítulo~\ref{cap:estudo_de_caso}.
 
 
-
-Na \textbf{fase operacional}, os procedimentos de coleta de dados combinam dois métodos complementares:
+Na fase operacional, os procedimentos de coleta de dados combinam três técnicas complementares:
 \begin{itemize}
-    \item \textbf{Revisão Estruturada da Literatura:} conduzida na primeira etapa mediante o protocolo de revisão sistemática de \citeonline{kitchenham2007} para mapear ferramentas de monitoramento em tempo de execução, técnicas de coleta de registros e modelos de avaliação de conformidade; e
-    \item \textbf{Análise Documental e de Artefatos:} empregada na inspeção dos normativos federais vigentes e na extração não intrusiva de manifestos, configurações e registros de auditoria na linha de base e no cenário pós-intervenção \cite{runeson2009,wazuh2025}.
+    \item \textbf{Revisão Estruturada da Literatura:} conduzida na primeira etapa mediante o protocolo de revisão sistemática de \citeonline{kitchenham2007} para mapear ferramentas de monitoramento em tempo de execução, técnicas de coleta de registros e modelos de avaliação de conformidade;
+    \item \textbf{Análise Documental e de Artefatos:} empregada no exame de documentos operacionais internos e na extração, em modo somente leitura, de manifestos, configurações e registros de auditoria na linha de base e no cenário pós-intervenção \cite{runeson2009,wazuh2025}; e
+    \item \textbf{Entrevista com o Responsável Técnico pela Infraestrutura:} realizada mediante questionário estruturado junto ao especialista responsável pelo ambiente para confirmar os achados e medições obtidos a partir dos artefatos técnicos, promovendo triangulação dos dados \cite{runeson2009,yin2015}.
 \end{itemize}
 
 Por fim, o processamento e a interpretação dos dados obtidos apoiam-se em dois métodos analíticos:
-
-\todo[inline, color=pink]{Você não fará análise temática e de conteúdo, mas sim, análise de conteúdo, que é um método de análise qualitativa mais abrangente. Análise temática utiliza  técnica distinta.}
-
 \begin{itemize}
-    \item \textbf{Análise Temática e de Conteúdo:} utilizada para categorizar qualitativamente os artefatos coletados frente aos requisitos normativos do Controle 8 do PPSI 2.0 e da NC nº 21/GSI-PR; e
+    \item \textbf{Análise de Conteúdo:} utilizada para categorizar qualitativamente os documentos internos, os artefatos técnicos coletados e as respostas da entrevista frente aos critérios normativos do Controle 8 do PPSI 2.0 e da NC nº 21/GSI-PR; e
     \item \textbf{Mensuração Quantitativa Determinística:} empregada no cálculo aritmético direto das fórmulas estabelecidas pela IN SGD/MGI nº 4/2026 para apurar os indicadores oficiais NIM e NAC.
 \end{itemize}
+
 
 \begin{figure}[htbp]
     \centering
     \caption{Taxonomia e delineamento metodológico da pesquisa}
     \label{fig:intro_metodologia_fluxo}
-    \includegraphics[width=0.98\textwidth]{figuras/fluxo_metodologia.eps}
+    \includegraphics[width=0.72\textwidth]{figuras/fluxo_metodologia.eps}
     \fonte{Adaptado pelo autor.}
 \end{figure}
 
-
-\todo[inline, color=pink]{Acertar a fig. 2 em função das correções sugeridas.}
-
-\todo[inline, color=pink]{Sugiro você reler a teoria do cap. 2 do livro do wohlin. Ele fala sobre a diferença entre pesquisa aplicada e pesquisa básica, e também sobre a diferença entre pesquisa indutiva e dedutiva.}
-
-\todo[inline, color=pink]{Caso Único ou Multiplos casos não foi discutido e você precisa justificar a escolha do caso único incorporado.}
 
 \section{Organização do Trabalho}
 \label{sec:intro_organizacao}
@@ -155,8 +142,6 @@ A estrutura desta monografia reflete o encadeamento lógico da metodologia cient
     \item \textbf{Capítulo 3 -- Revisão Estruturada da Literatura:} documenta o protocolo de revisão fundamentado em \citeonline{kitchenham2007}, a estratégia de busca sob o modelo PIO, a triagem PRISMA, a síntese analítica dos estudos selecionados perante as doze questões secundárias de pesquisa, as lacunas identificadas na literatura e as ameaças à validade; e
     \item \textbf{Capítulo 4 -- Planejamento do Estudo de Caso:} formaliza o planejamento do estudo de caso único incorporado segundo as diretrizes de \citeonline{runeson2009} e \citeonline{yin2015}, caracteriza o contexto institucional e arquitetural da infraestrutura Kubernetes investigada, apresenta a questão de pesquisa do estudo de caso, define as unidades de análise, a operacionalização das métricas NIM e NAC e o protocolo de avaliação da linha de base e pós-intervenção a ser conduzido na segunda etapa.
     
-
-
 \end{itemize}
 
 \section{Cronograma e Fluxo de Atividades}
@@ -168,7 +153,7 @@ O desenvolvimento completo desta pesquisa divide-se em duas etapas semestrais co
 \label{subsec:intro_primeira_etapa}
 \label{subsec:intro_etapa1}
 
-Esta subseção discrimina as atividades executadas na primeira etapa da monografia, apresentando o encadeamento metodológico na Figura~\ref{fig:intro_fluxo_etapa1} e a distribuição cronológica na Figura~\ref{fig:intro_cronograma_etapa1}:
+Esta subseção discrimina as atividades executadas de forma iterativa na primeira etapa da monografia, cuja distribuição cronológica é apresentada na Figura~\ref{fig:intro_cronograma_etapa1}:
 \begin{itemize}
     \item \textbf{Contextualização em ES Experimental:} estudo de revisões sistemáticas e estudos de caso em Engenharia de Software \cite{wohlin2024,runeson2009,yin2015};
     \item \textbf{Levantamento Normativo:} análise das diretrizes do PPSI 2.0, Controle 8 do CIS, IN SGD/MGI nº 4/2026, NC nº 21/GSI-PR e Acórdão nº 2.387/2024 -- TCU;
@@ -179,17 +164,6 @@ Esta subseção discrimina as atividades executadas na primeira etapa da monogra
     \item \textbf{Planejamento do Estudo de Caso:} definição das unidades de análise, do protocolo de linha de base e da arquitetura proposta segundo \citeonline{runeson2009} e \citeonline{yin2015}; e
     \item \textbf{Redação, Revisão e Defesa do TCC 1:} redação dos capítulos da primeira etapa, revisões junto ao orientador e apresentação à banca examinadora.
 \end{itemize}
-
-\todo[inline, color=pink]{Retirar a fig. 3. As atividades não foram sequenciais, mas sim iterativas. A figura 4 é suficiente para mostrar o cronograma.}
-
-
-\begin{figure}[htbp]
-    \centering
-    \caption{Fluxo de atividades da primeira etapa}
-    \label{fig:intro_fluxo_etapa1}
-    \includegraphics[width=0.94\textwidth]{figuras/fluxo_etapa1.eps}
-    \fonte{Elaborado pelo autor.}
-\end{figure}
 
 \begin{figure}[htbp]
     \centering
@@ -203,7 +177,7 @@ Esta subseção discrimina as atividades executadas na primeira etapa da monogra
 \label{subsec:intro_segunda_etapa}
 \label{subsec:intro_etapa2}
 
-Esta subseção apresenta as atividades planejadas para a segunda etapa da pesquisa, cujo fluxo de execução e cronograma previsto encontram-se representados na Figura~\ref{fig:intro_fluxo_etapa2} e na Figura~\ref{fig:intro_cronograma_etapa2}, respectivamente:
+Esta subseção apresenta as atividades planejadas de forma iterativa para a segunda etapa da pesquisa, cujo cronograma previsto encontra-se representado na Figura~\ref{fig:intro_cronograma_etapa2}:
 \begin{itemize}
     \item \textbf{Refinamento Pós-Banca:} incorporação das recomendações metodológicas e técnicas apontadas pela banca na defesa da primeira etapa;
     \item \textbf{Execução do Diagnóstico Inicial (\textit{Baseline}):} coleta das evidências iniciais e apuração dos indicadores NIM e NAC antes da intervenção conforme o Capítulo~\ref{cap:estudo_de_caso};
@@ -217,31 +191,15 @@ Esta subseção apresenta as atividades planejadas para a segunda etapa da pesqu
 
 \begin{figure}[htbp]
     \centering
-    \caption{Fluxo de atividades da segunda etapa}
-    \label{fig:intro_fluxo_etapa2}
-    \includegraphics[width=0.94\textwidth]{figuras/fluxo_etapa2.eps}
-    \fonte{Elaborado pelo autor.}
-\end{figure}
-
-
-
-\todo[inline, color=pink]{Retirar a fig. 5. As mesmas questões do comentário anterior. A figura 6 é suficiente para mostrar o cronograma.}
-
-
-
-
-
-
-
-\begin{figure}[htbp]
-    \centering
     \caption{Cronograma da segunda etapa}
     \label{fig:intro_cronograma_etapa2}
     \includegraphics[width=0.94\textwidth]{figuras/cronograma_etapa2.eps}
     \fonte{Elaborado pelo autor.}
 \end{figure}
 
+\section{Declaração sobre o Uso de Inteligência Artificial}
+\label{sec:intro_uso_ia}
 
+Em observância à Resolução CNE/CP nº 1/2026, declara-se o emprego complementar de sistemas de Inteligência Artificial baseados em Grandes Modelos de Linguagem (LLMs) neste capítulo. As ferramentas apoiaram a redação preliminar a partir de notas de orientação, a revisão de clareza em português, a formatação LaTeX, a checagem de aderência entre afirmações e citações após revisão docente e a diagramação inicial do fluxograma metodológico no FigJam, posteriormente ajustado pelo autor.
 
-\todo[inline, color=pink]{Embora você tenha herdado esse problema do template latex da unb, você precisa corrigir o problema de inserir uma página em branco entre os capítulos.}
-
+Nos termos dos arts. 10 e 28 da referida Resolução, a autoria e a responsabilidade pelo conteúdo permanecem integralmente com o autor, que definiu o problema, o modelo GQM e a questão norteadora, conferiu diretamente as fontes normativas e bibliográficas e aprovou o texto e as figuras finais.
