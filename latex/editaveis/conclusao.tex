@@ -1,0 +1,53 @@
+\chapter{Conclusão}
+\label{cap:conclusao}
+
+Este capítulo consolida os resultados da primeira etapa da pesquisa, registra o atendimento aos objetivos específicos, apresenta as limitações identificadas e indica os encaminhamentos para a segunda etapa.
+
+\section{Resultados da Primeira Etapa}
+\label{sec:conc_resultados}
+
+Retomando a Questão Principal da Seção~\ref{sec:intro_questao_pesquisa}, voltada a avaliar em tempo de execução o grau de conformidade da infraestrutura de monitoramento de segurança dos sistemas digitais da Administração Pública Federal segundo o Controle 8 do PPSI 2.0 e a NC nº 21/GSI-PR, a primeira etapa entregou o embasamento normativo, a revisão da literatura e o protocolo do estudo de caso necessários para a execução empírica no TCC 2.
+
+O Capítulo~\ref{cap:referencial_teorico} reuniu os fundamentos de Engenharia de Software Experimental, de auditoria em Kubernetes e no SIEM Wazuh e do arcabouço normativo composto pelo PPSI 2.0, pela IN SGD/MGI nº 4/2026 e pela NC nº 21/GSI-PR. O Capítulo~\ref{cap:revisao_sistematica} apresentou a Revisão Estruturada da Literatura, que consolidou 29 estudos primários e evidenciou que nenhum deles referencia normativos brasileiros nem avalia individualmente as doze medidas do Controle 8, e que poucos estabelecem um diagnóstico prévio de linha de base. O Capítulo~\ref{cap:estudo_de_caso} planejou, a partir dessas lacunas, o estudo de caso único incorporado no laboratório LabLivre/LAPPIS, com duas questões específicas, critérios de medição das doze medidas na escala do NIM e do NAC, instrumentação em Kubernetes e Wazuh e triangulação por entrevistas semiestruturadas com o especialista responsável.
+
+Como esta etapa compreende o planejamento, as duas questões específicas do estudo de caso ainda não foram respondidas e serão tratadas após a coleta da linha de base e a implantação da arquitetura proposta na segunda etapa.
+
+\section{Objetivos Específicos Alcançados}
+\label{sec:conc_objetivos}
+
+A Tabela~\ref{tab:conc_objetivos} registra a situação de cada objetivo específico definido na Seção~\ref{subsec:intro_objetivos_especificos}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Situação dos objetivos específicos ao término da primeira etapa}
+    \label{tab:conc_objetivos}
+    \footnotesize
+    \begin{tabular}{>{\raggedright\arraybackslash}p{7.6cm}>{\centering\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.4cm}}
+        \hline
+        \textbf{Objetivo Específico} & \textbf{Situação} & \textbf{Capítulo} \\ \hline
+        Fundamentar os conceitos experimentais, técnicos e normativos & Alcançado & \ref{cap:referencial_teorico} \\ \hline
+        Conduzir a Revisão Estruturada da Literatura & Alcançado & \ref{cap:revisao_sistematica} \\ \hline
+        Estruturar a matriz de evidências para o NIM e o NAC & Alcançado & \ref{cap:estudo_de_caso} \\ \hline
+        Planejar o estudo de caso único incorporado & Alcançado & \ref{cap:estudo_de_caso} \\ \hline
+        Estabelecer os critérios do diagnóstico de linha de base & Alcançado & \ref{cap:estudo_de_caso} \\ \hline
+        Propor a arquitetura de monitoramento com Kubernetes e Wazuh & Proposta no TCC 1 e implementação no TCC 2 & \ref{cap:estudo_de_caso} \\ \hline
+    \end{tabular}
+    \fonte{Elaborado pelo autor.}
+\end{table}
+
+\section{Limitações}
+\label{sec:conc_limitacoes}
+
+O estudo concentra-se nas doze medidas do Controle 8 do PPSI 2.0 e nos requisitos da NC nº 21/GSI-PR, sem abranger os demais controles do arcabouço federal. A revisão da literatura utilizou uma única base de busca, a Scopus, e perdeu seis artigos cujo texto completo não estava acessível. O ambiente investigado opera em homologação e conta com equipe técnica reduzida, o que limita a representatividade do tráfego e a generalização para órgãos com operação produtiva contínua. Por fim, a condução por um único pesquisador e a dependência entre as camadas técnicas de auditoria são tratadas pela entrevista com o especialista, cujo roteiro será elaborado apenas na segunda etapa.
+
+\section{Trabalhos Futuros}
+\label{sec:conc_trabalhos_futuros}
+
+Na segunda etapa, serão incorporadas as recomendações da banca e executado o protocolo planejado, conforme a Seção~\ref{subsec:intro_segunda_etapa}, abrangendo a coleta da linha de base, a implantação da arquitetura de auditoria e centralização no SIEM, a reavaliação do ambiente, as entrevistas com o especialista e a comparação entre os valores do NAC. Para além do TCC 2, sugere-se estender o protocolo a outros controles do PPSI 2.0, como os de gestão de contas e de acessos, e replicá-lo em ambientes de produção e em outros órgãos do SISP.
+
+\section{Declaração sobre o Uso de Inteligência Artificial}
+\label{sec:conc_uso_ia}
+
+Em observância à Resolução CNE/CP nº 1/2026, declara-se o emprego complementar de sistemas de Inteligência Artificial baseados em Grandes Modelos de Linguagem (LLMs) na elaboração deste capítulo. As ferramentas auxiliaram na organização da síntese da primeira etapa, na estruturação da tabela de objetivos, na revisão de clareza em português e na formatação em LaTeX.
+
+Nos termos dos arts. 10 e 28 da referida Resolução, a autoria e a responsabilidade pelo conteúdo permanecem integralmente com o autor, que conferiu a consistência da síntese com os capítulos anteriores, verificou a situação dos objetivos e aprovou a redação final.
