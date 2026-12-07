@@ -40,6 +40,14 @@ Este estudo de caso concentra-se nas camadas de registro de eventos, auditoria e
 
 O ambiente já dispõe de práticas que apoiam a operação, como a verificação estática dos manifestos na esteira de integração contínua por meio do \textit{kube-linter} e uma pilha de observabilidade composta por Prometheus, Grafana, Loki e Mimir. Essa pilha, contudo, é orientada a métricas de desempenho e depuração operacional, mantendo retenção configurada de 72 horas nos registros do Loki e do Mimir e sem foco específico em auditoria de segurança. Associadas a essa configuração vigente, características operacionais da infraestrutura incidem diretamente sobre a coleta e a análise de evidências. O ambiente é dinâmico, tanto pela recriação frequente de contêineres e pelas sincronizações contínuas do GitOps quanto pela evolução da camada de virtualização, razão pela qual o inventário de ativos é levantado no início de cada fase em vez de fixado previamente. Além disso, a coexistência entre cargas no Kubernetes e serviços em máquinas virtuais exige considerar as duas camadas na coleta. Por fim, operar em homologação não dispensa a implementação do Controle 8 do PPSI 2.0 nem da NC nº 21/GSI-PR, pois é nessa etapa que se garante a rastreabilidade antes da promoção a produção, e o regime de homologação limita apenas a representatividade do volume de tráfego e do perfil de incidentes observados.
 
+\begin{figure}[htbp]
+    \centering
+    \caption{Visão arquitetural macro da infraestrutura computacional do laboratório}
+    \label{fig:ec_infra_macro}
+    \includegraphics[width=0.98\textwidth]{figuras/arquitetura_macro_clusterlab.eps}
+    \fonte{Elaborado pelo autor.}
+\end{figure}
+
 \section{Trabalhos Relacionados}
 \label{sec:ec_trabalhos_relacionados}
 
